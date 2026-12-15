@@ -1,0 +1,38 @@
+name: unpack-clean
+on:
+  push:
+    paths:
+      - creator-forge-skills-clean.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack cleaned tree into root
+        run: |
+          set -eux
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -o creator-forge-skills-clean.zip -d /tmp/unpack
+          SRC=/tmp/unpack
+          if [ ! -f "$SRC/README.md" ]; then
+            COUNT=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -type d | wc -l)
+            FILES=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$COUNT" = "1" ] && [ "$FILES" = "0" ]; then SRC=$(find /tmp/unpack -mindepth 1 -maxdepth 1 -type d); fi
+          fi
+          ls -la "$SRC"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          rm -f creator-forge-skills-clean.zip
+          rm -f .github/workflows/unpack-clean.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Remove game-specific examples, keep skills generic"
+          git push
