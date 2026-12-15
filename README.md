@@ -30,7 +30,7 @@ Or copy any `skills/<name>/` folder into your agent's skills directory manually.
 ## Example
 
 ```
-/short-script Xbox banned players for a GTA 6 achievement
+/short-script Console banned players for an early achievement
 ```
 
 Full output: [examples/example-short.md](examples/example-short.md) · Upload pack: [examples/example-upload-pack.md](examples/example-upload-pack.md)

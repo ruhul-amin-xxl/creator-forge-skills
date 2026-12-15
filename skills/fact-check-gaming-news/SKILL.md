@@ -1,6 +1,6 @@
 ---
 name: fact-check-gaming-news
-description: Verify gaming news claims before scripting. Use before any news video, especially GTA 6 / unreleased game claims.
+description: Verify gaming news claims before scripting. Use before any news video, especially unreleased game claims.
 ---
 
 # Fact-Check Gaming News
