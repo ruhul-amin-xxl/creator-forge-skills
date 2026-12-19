@@ -37,7 +37,7 @@ Full output: [examples/example-short.md](examples/example-short.md) · Upload pa
 
 ## Pairs well with
 
-- [SceneForge](https://github.com/ruhul-amin-xxl/sceneforge) — sentence-synced explainer/stickman animation in pure Python (9 styles, karaoke captions, -14 LUFS).
+- [SceneForge](https://github.com/ruhul-amin-xxl/sceneforge) — sentence-synced explainer/stickman animation in pure Python (11 styles, karaoke captions, -14 LUFS).
 - Your own gameplay recordings as Short backgrounds — real footage beats static AI images.
 
 ## Guardrails baked in
